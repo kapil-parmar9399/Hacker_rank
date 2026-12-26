@@ -1,0 +1,15 @@
+-- LeetCode Problem: Last Person to Fit in the Bus
+-- Link: https://leetcode.com/problems/last-person-to-fit-in-the-bus/
+-- Difficulty: Medium
+-- Language: mysql
+
+SELECT person_name
+FROM (
+    SELECT
+        person_name,
+        SUM(weight) OVER (ORDER BY turn) AS total_weight
+    FROM Queue
+) AS t
+WHERE total_weight <= 1000
+ORDER BY total_weight DESC
+LIMIT 1;
