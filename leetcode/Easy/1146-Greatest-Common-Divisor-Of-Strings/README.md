@@ -69,18 +69,17 @@
 
 class Solution:
     def gcdOfStrings(self, str1: str, str2: str) -> str:
-        ans = ""
 
-        for i in range(len(str1)):
-            sub = str1[:i+1]
+        if str1 + str2 != str2 + str1:
+            return ""
 
-            if len(str1) % len(sub) == 0 and len(str2) % len(sub) == 0:
-                if sub * (len(str1) // len(sub)) == str1:
-                    if sub * (len(str2) // len(sub)) == str2:
-                        ans = sub
+        a = len(str1)
+        b = len(str2)
 
-        return ans
+        while b:
+            a, b = b, a % b
 
+        return str1[:a]
 ```
 
 ---
